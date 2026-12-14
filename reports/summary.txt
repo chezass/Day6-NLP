@@ -1,0 +1,32 @@
+День 6 · NLP — краткий отчёт
+========================================
+Источник: Wildberries (Hplss/wb-review-dataset)
+Строк после фильтра: 2000
+Классы: {'positive': 1644, 'negative': 356}
+
+Источники данных:
+  - WB: Kaggle wb-review-dataset-russian-e-commerce-sentiment
+        / Hugging Face Hplss/wb-review-dataset
+  - Альтернатива: CSV из github.com/searayeah/russian-sentiment-emotion-datasets
+    (RuReviews, RuSentiment, SentiRuEval и др.)
+
+Предобработка: lower, ё→е, URL→токен, пробелы; отрицания сохранены
+Метки WB: rating 1–2 → negative, 4–5 → positive, 3 отброшен
+Split: GroupShuffleSplit по product_id (WB) / stratify (CSV)
+TF-IDF внутри Pipeline; test не участвовал в подборе
+
+Метрики (test):
+              precision    recall  f1-score   support
+
+    negative       0.66      0.73      0.70        83
+    positive       0.95      0.93      0.94       417
+
+    accuracy                           0.89       500
+   macro avg       0.80      0.83      0.82       500
+weighted avg       0.90      0.89      0.90       500
+
+
+LDA: K ∈ {4, 6, 8}, визуализация K=6
+
+Ограничения: сэмпл корпуса; без лемматизации; темы — интерпретация
+Следующий шаг: pymorphy3/spaCy, кросс-валидация только на train
